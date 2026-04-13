@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>3D Rubik's Cube</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+  <header>
+    <div class="logo-label">Interactive 3D</div>
+    <h1>Rubik's Cube</h1>
+    <p class="subtitle">2×2 · 3×3 · 4×4 · 5×5</p>
+  </header>
+
+  <div class="app-layout">
+
+  <!-- History — left panel -->
+  <div id="history-panel">
+    <div class="history-hdr">
+      <span class="history-title">Move History</span>
+      <button id="btn-clear-hist" title="Clear history">✕</button>
+    </div>
+    <ol id="history-list"></ol>
+  </div>
+
+  <div class="main-card">
+
+    <!-- Top Controls -->
+    <div class="top-bar">
+      <div class="size-group" id="size-btns">
+        <button class="size-btn" data-size="2">2×2</button>
+        <button class="size-btn active" data-size="3">3×3</button>
+        <button class="size-btn" data-size="4">4×4</button>
+        <button class="size-btn" data-size="5">5×5</button>
+      </div>
+      <div class="action-group">
+        <button class="action-btn scramble" id="btn-scramble">⚡ Scramble</button>
+        <button class="action-btn solve"    id="btn-solve">✓ Solve</button>
+        <button class="action-btn reset"    id="btn-reset">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- 3D Canvas -->
+    <div id="canvas-wrap">
+      <canvas id="cube-canvas"></canvas>
+      <div id="solved-banner" class="hidden">🎉 Solved!</div>
+    </div>
+
+    <!-- Move Buttons -->
+    <div class="move-panel">
+      <div class="move-panel-label">Layer Moves — click to rotate</div>
+      <div id="move-btns"></div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span id="move-log">Ready</span>
+      <span id="move-count">Moves: 0</span>
+    </div>
+
+  </div>
+
+  <!-- Guide — right panel -->
+  <div id="guide-panel">
+    <div class="guide-hdr">
+      <span class="guide-title">Solve Guide</span>
+    </div>
+
+    <!-- Notation reference (always visible) -->
+    <div class="guide-section">
+      <div class="guide-sec-lbl">Notation</div>
+      <div class="notation-grid">
+        <span class="ng-face">U</span><span class="ng-name">Up</span>
+        <span class="ng-face">D</span><span class="ng-name">Down</span>
+        <span class="ng-face">R</span><span class="ng-name">Right</span>
+        <span class="ng-face">L</span><span class="ng-name">Left</span>
+        <span class="ng-face">F</span><span class="ng-name">Front</span>
+        <span class="ng-face">B</span><span class="ng-name">Back</span>
+      </div>
+      <p class="ng-prime">X′ &nbsp;= counter-clockwise</p>
+    </div>
+
+    <!-- Method (always visible) -->
+    <div class="guide-section">
+      <div class="guide-sec-lbl">Method</div>
+      <p class="guide-method">Reverses every move in your history — the scramble is undone step by step.</p>
+    </div>
+
+    <!-- Solve sequence (shown only while solving) -->
+    <div class="guide-section guide-seq hidden" id="guide-seq-wrap">
+      <div class="guide-sec-lbl">Sequence</div>
+      <ol id="solve-seq-list"></ol>
+    </div>
+  </div>
+
+  </div><!-- /.app-layout -->
+
+  <p class="hint">
+    <span>Drag</span> to orbit ·
+    <span>Scroll</span> to zoom ·
+    <span>U D F B R L</span> keyboard moves ·
+    <span>S</span> scramble · <span>Esc</span> reset
+  </p>
+
+  <!-- Three.js from CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Our modular JS files -->
+  <script src="/static/js/renderer.js"></script>
+  <script src="/static/js/controls.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/main.js"></script>
+
+</body>
+</html>
